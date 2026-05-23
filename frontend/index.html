@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruta 96 - Dotaciones Empresariales</title>
+    <link rel="stylesheet" href="styles.css">
+    
+
+</head>
+
+<body>
+
+    <div class="whatsapp-float">
+        <a href="#" class="whatsapp-btn" onclick="openWhatsApp(event)">
+            <svg width="30" height="30" fill="white" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.687"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Marquesina -->
+    <div class="marquesina">
+        <p>⚡ ¡Vístete con calidad y estilo! Uniformes personalizados para tu empresa. Contáctanos: 3234619002 ⚡</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <a href="#inicio">
+                <img src="imagenes/logo.png" alt="Ruta 96 - Dotaciones Empresariales" loading="lazy">
+            </a>
+        </div>
+
+        <button class="hamburger" id="menuToggle" aria-label="Menú" aria-expanded="false" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-principal" id="mainNav">
+            <ul>
+                <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+                <li><a href="#quienes" onclick="closeMenu()">Quiénes somos</a></li>
+                <li><a href="#servicios" onclick="closeMenu()">Servicios</a></li>
+                <li><a href="#galeria" onclick="closeMenu()">Galería</a></li>
+                <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+            </ul>
+        </nav>
+
+<div class="search-container">
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Buscar productos, servicios..." autocomplete="off">
+        <button class="search-btn" onclick="performSearch()">
+            <svg viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+        </button>
+        <div id="searchResults" class="search-results"></div>
+    </div>
+</div>
+
+        <div class="header-actions" aria-hidden="false">
+            <button class="btn" id="loginBtn" onclick="window.location.href='login.html'">Iniciar sesión</button>
+            <button class="btn" id="adminBtn" style="display:none; background:#0f3460" onclick="window.location.href='admin.html'">⚙️ Admin</button>
+            <button class="btn" id="invoicesBtn" style="display:none">Mis facturas</button>
+            <button class="btn" id="logoutBtn"  style="display:none; background:#777" onclick="doLogout()">Cerrar sesión</button>
+            <button class="btn" id="cartBtn">Carrito (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>Desde la salud hasta la industria, vestimos tu vocación con calidad y estilo</h1>
+        <h2>Dotaciones Empresariales Profesionales</h2>
+        <p>Uniformes, calzado, estampados y más para empresas de todos los tamaños</p>
+        <a href="https://wa.me/573234619002" target="_blank" class="whatsapp-link">WhatsApp</a>
+    </section>
+
+    <!-- Navegación Secundaria -->
+    <nav class="nav-secundaria">
+        <a href="Blog.html">Blog</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="guiadeenvio.html">Guia de envio</a>
+    </nav>
+
+    <!-- Galería mejorada -->
+    <section class="section" id="galeria">
+        <div class="text-center mb-2">
+            <h2 style="font-size: 2.5rem; color: var(--coral);">Galería de Productos</h2>
+            <p>Conoce algunos de nuestros trabajos y productos destacados</p>
+        </div>
+    
+        <div class="card">
+            <!-- Buscador específico para la galería de productos -->
+            <div class="product-search" style="margin-bottom:18px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input id="productSearch" type="search" placeholder="Buscar productos en la galería..." style="flex:1; min-width:180px; padding:10px 14px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02); color:#fff">
+                <select id="productSort" style="padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.02); color:#fff; border:1px solid rgba(255,255,255,0.06)">
+                    <option value="name-asc">Ordenar: Nombre ↑</option>
+                    <option value="name-desc">Ordenar: Nombre ↓</option>
+                    <option value="price-asc">Ordenar: Precio ↑</option>
+                    <option value="price-desc">Ordenar: Precio ↓</option>
+                </select>
+                <select id="productPageSize" style="padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.02); color:#fff; border:1px solid rgba(255,255,255,0.06)">
+                    <option value="4">Mostrar 4</option>
+                    <option value="6" selected>Mostrar 6</option>
+                    <option value="9">Mostrar 9</option>
+                </select>
+                <button class="btn" id="productSearchClear" style="padding:10px 14px;">Mostrar todos</button>
+                <div id="productCount" style="color:#ddd; font-size:14px; margin-left:8px; min-width:120px; text-align:right">Mostrando 0</div>
+                <div id="productPagination" style="margin-left:auto; display:flex; gap:8px; align-items:center">
+                    <button class="btn" id="productPrevPage" style="padding:8px 10px">‹</button>
+                    <div id="productPageInfo" style="color:#ddd; font-size:14px">1 / 1</div>
+                    <button class="btn" id="productNextPage" style="padding:8px 10px">›</button>
+                </div>
+            </div>
+            <div class="galeria" id="productsGallery">
+            <!-- Productos generados dinámicamente -->
+        </div>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos -->
+    <section class="section" id="quienes">
+        <div class="section-grid">
+            <div class="card">
+                <h2>¿Quiénes somos?</h2>
+                <p>Somos <strong>Ruta 96</strong>, especialistas en fabricación de uniformes y dotaciones empresariales para compañías grandes, medianas y pequeñas en Medellín y Colombia.</p>
+                <p>Con años de experiencia en el sector textil, nos hemos consolidado como una empresa confiable que entiende las necesidades específicas de cada industria.</p>
+            </div>
+            <div class="card">
+                <h2>Misión y Visión</h2>
+                <h3>Misión</h3>
+                <p>Brindar productos personalizados de alta calidad que reflejen la identidad y profesionalismo de nuestros clientes, con un servicio excepcional y tiempos de entrega confiables.</p>
+                <h3>Visión</h3>
+                <p>Ser líderes nacionales en dotaciones empresariales, reconocidos por nuestra innovación, calidad y compromiso con la satisfacción del cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios/Productos -->
+    <section class="section" id="servicios">
+        <div class="text-center mb-2">
+            <h2 style="font-size: 2.5rem; color: var(--coral);">Nuestros Productos y Servicios</h2>
+        </div>
+        <div class="section-grid">
+            <div class="card">
+                <h2>Uniformes Empresariales</h2>
+                <ul>
+                    <li>Camisetas tipo polo y cuello redondo</li>
+                    <li>Camisas ejecutivas y en dril</li>
+                    <li>Conjuntos antifluido profesionales</li>
+                    <li>Chalecos corporativos</li>
+                    <li>Blujeans y pantalones de trabajo</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Calzado y Accesorios</h2>
+                <ul>
+                    <li>Botas de seguridad industrial</li>
+                    <li>Zapatos ejecutivos</li>
+                    <li>Gorras y sombreros corporativos</li>
+                    <li>Accesorios de protección</li>
+                    <li>Elementos de bioseguridad</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Personalización</h2>
+                <ul>
+                    <li>Estampado digital de alta calidad</li>
+                    <li>Bordado personalizado</li>
+                    <li>Diseño de identidad corporativa</li>
+                    <li>Aplicación de logos y marcas</li>
+                    <li>Serigrafía profesional</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <!-- Carrito lateral -->
+    <aside id="cartPanel" class="card cart-panel">
+        <h3>Tu carrito</h3>
+        <div id="cartItems"></div>
+        <div id="cartSummary" style="margin-top:12px"></div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn" id="checkoutBtn">Pagar / Generar factura</button>
+            <button class="btn" id="clearCartBtn" style="background:#777">Vaciar</button>
+        </div>
+        <hr style="margin:12px 0">
+        <div>
+            <h4>Métodos de pago</h4>
+            <div id="paymentMethods" style="padding-left:0; color:#ddd"></div>
+        </div>
+    </aside>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal-content card" style="max-width:400px; padding:20px; position:relative;">
+         <!-- Background video (watermark) for login modal.
+           Lazy-loaded when the modal opens. Put files at:
+             - imagenes/video.webm (preferred)
+             - imagenes/video.mp4 (fallback)
+         -->
+         <video id="loginBgVideo" class="modal-bg-video" autoplay muted loop playsinline aria-hidden="true"
+             data-webm="imagenes/video.webm" data-mp4="imagenes/video.mp4"></video>
+            <h3 id="loginTitle" style="margin:0 0 12px 0; text-align:left">Iniciar sesión</h3>
+            <div id="loginForm">
+                <div class="form-group">
+                    <label for="loginUser">Usuario</label>
+                    <input id="loginUser" type="text">
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Contraseña</label>
+                    <input id="loginPass" type="password">
+                </div>
+                <div class="login-actions" style="display:flex; gap:8px; margin-top:10px;">
+                    <button class="btn" id="doLoginBtn">Entrar</button>
+                    <button class="btn" id="doRegisterBtn" style="background:#777">Crear cuenta</button>
+                </div>
+                <div id="loginMsg" style="margin-top:10px;color:#f88"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Factura -->
+    <div id="invoiceModal" class="modal" style="display:none;">
+        <div class="modal-content card" style="max-width:800px; padding:20px; position:relative;">
+            <span class="modal-close" onclick="closeInvoiceModal()">&times;</span>
+            <div id="invoiceContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal Historial de facturas -->
+    <div id="historyModal" class="modal" style="display:none;">
+        <div class="modal-content card" style="max-width:800px; padding:20px; position:relative;">
+            <span class="modal-close" onclick="closeHistoryModal()">&times;</span>
+            <h3>Historial de facturas</h3>
+            <div id="historyContent" style="color:#ddd"></div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle de Producto -->
+    <div id="productModal" class="modal" style="display:none;">
+        <div class="modal-content card" style="max-width:700px; padding:20px; position:relative;">
+            <span class="modal-close" onclick="closeProductModal()">&times;</span>
+            <div id="productModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal mejorado para imágenes con navegación -->
+    <div class="modal" id="imageModal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal(event)">&times;</span>
+            <button class="modal-nav modal-prev" onclick="prevImage(event)">‹</button>
+            <img id="modalImage" src="" alt="Imagen ampliada">
+            <button class="modal-nav modal-next" onclick="nextImage(event)">›</button>
+            <div class="modal-counter" id="modalCounter">1 / 9</div>
+            <div class="modal-indicators" id="modalIndicators"></div>
+        </div>
+    </div>
+
+
+          <!-- Contacto -->
+    <section class="section" id="contacto">
+        <div class="section-grid contacto-grid">
+            <div class="card contacto-card">
+                <h2>Información de Contacto</h2>
+                <div class="contact-grid">
+                    <div>
+                        <p><strong>📍 Dirección:</strong><br>Medellín, Antioquia — Barrio Buenos Aires</p>
+                        <p><strong>📞 Teléfono:</strong><br><a href="tel:+573234619002" class="link-primary">+57 323 461 9002</a></p>
+                        <p><strong>✉️ Correo:</strong><br><a href="mailto:dotacionesruta96@gmail.com" class="link-primary">dotacionesruta96@gmail.com</a></p>
+                        <p><strong>Horario de atención:</strong><br>Lun–Vie 08:00 – 17:00</p>
+                    </div>
+                    <div>
+                        <h3>Redes Sociales</h3>
+                        <div class="social-links">
+                            <a href="https://instagram.com/dotacionesruta96" target="_blank" class="social" aria-label="Instagram"> 
+                                <!-- Instagram SVG -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:8px">
+                                    <linearGradient id="g1" x1="0" x2="1">
+                                        <stop offset="0%" stop-color="#f58529"/>
+                                        <stop offset="50%" stop-color="#dd2a7b"/>
+                                        <stop offset="100%" stop-color="#8134af"/>
+                                    </linearGradient>
+                                    <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#g1)" />
+                                    <path d="M7 8.5C7 7.11929 8.11929 6 9.5 6H14.5C15.8807 6 17 7.11929 17 8.5V15.5C17 16.8807 15.8807 18 14.5 18H9.5C8.11929 18 7 16.8807 7 15.5V8.5Z" fill="white" opacity="0.9"/>
+                                    <circle cx="12" cy="12" r="2.6" fill="#fff"/>
+                                </svg>
+                                @dotacionesruta96
+                            </a>
+                            <a href="https://tiktok.com/@dotacionesruta96" target="_blank" class="social" aria-label="TikTok">
+                                <!-- TikTok SVG -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:8px">
+                                    <path d="M9 3v10.5C9 15.9853 10.5147 17.5 12 17.5C13.4853 17.5 15 15.9853 15 14.5V11h3V8.5h-3V3H9Z" fill="#010101"/>
+                                    <path d="M18 3.5c.5 1 1.5 1.5 2.5 1.5v-2C19.5 2 18.5 2.5 18 3.5Z" fill="#25F4EE" opacity="0.9"/>
+                                </svg>
+                                @dotacionesruta96
+                            </a>
+                            <a href="https://wa.me/573234619002" target="_blank" class="social" aria-label="WhatsApp">
+                                <!-- WhatsApp SVG -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:8px">
+                                    <rect width="24" height="24" rx="4" fill="#25D366"/>
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#fff"/>
+                                </svg>
+                                WhatsApp
+                            </a>
+                        </div>
+                        <div class="map-container" style="margin-top: 12px;">
+                            <h4>Ubicación</h4>
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.207995711973!2d-75.5510372!3d6.2362921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44293aabd565c7%3A0x4f3e15f787891198!2sRUTA%2096%20Grupo%20empresarial!5e0!3m2!1ses!2sus!4v1749676687525!5m2!1ses!2sus" 
+                                width="100%" height="200" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card cotizacion-card">
+                <h2>Solicita tu Cotización</h2>
+                <form id="cotizacionForm" class="form-grid cotizacion-form">
+                    <div class="form-cols-2">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" id="empresa" name="empresa">
+                        </div>
+                        <div class="form-group">
+                            <label for="correo">Correo electrónico *</label>
+                            <input type="email" id="correo" name="correo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje / Consulta *</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Describe qué necesitas: tipo de uniformes, cantidad, fechas de entrega, etc."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Enviar Cotización</button>
+                        <a href="tel:3234619002" class="btn" style="background:#777">Llamar ahora</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Flotante -->
+    <div class="video-float" id="videoFloat">
+        <button class="video-close" onclick="closeVideo()">&times;</button>
+        <iframe src="https://www.youtube.com/embed/VPc_SjJbXNY?autoplay=0&mute=0" 
+                title="Ruta 96 - Dotaciones Empresariales"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Ruta 96 - Dotaciones Empresariales. Todos los derechos reservados.</p>
+        <p>Medellín, Colombia | Uniformes de Calidad</p>
+    </footer>
+
+    <!-- html2pdf (exportar factura a PDF) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <!-- Integración con Base de Datos (opcional) -->
+    <script src="integracion-bd.js"></script>
+    <!-- Sesión de usuario -->
+    <script>
+    (function() {
+        const user = JSON.parse(localStorage.getItem('r96_user_current') || 'null');
+        if (user) {
+            document.getElementById('loginBtn').style.display  = 'none';
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+            if (user.rol === 'admin') {
+                document.getElementById('adminBtn').style.display = 'inline-block';
+            }
+        }
+    })();
+    async function doLogout() {
+        const token = localStorage.getItem('r96_jwt');
+        if (token) {
+            try { await fetch('http://localhost:8080/api/auth/logout', { method:'POST', headers:{'Authorization':'Bearer '+token} }); } catch(_) {}
+        }
+        localStorage.removeItem('r96_jwt');
+        localStorage.removeItem('r96_user_current');
+        window.location.reload();
+    }
+    </script>
+
+</body>
+</html>
