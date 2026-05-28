@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce de Insumos Odontológicos | Odonto BYR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top byr-navbar">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#" aria-label="Odonto BYR inicio">
+                <img src="imagenes/logo.png" alt="Logo Odonto BYR" class="brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="menuViews">
+                    <li class="nav-item d-none"><button class="nav-link btn btn-link text-primary" data-view="dashboardView">Dashboard</button></li>
+                    <li class="nav-item d-none"><button class="nav-link btn btn-link text-primary" data-view="catalogView">Catálogo</button></li>
+                    <li class="nav-item d-none"><button class="nav-link btn btn-link text-primary" data-view="inventoryView">Inventario</button></li>
+                    <li class="nav-item d-none"><button class="nav-link btn btn-link text-primary" data-view="cartView">Carrito <span class="badge bg-warning text-dark" id="cartCounter">0</span></button></li>
+                    <li class="nav-item d-none"><button class="nav-link btn btn-link text-primary" data-view="ordersView">Pedidos</button></li>
+                    <li class="nav-item d-none"><button class="nav-link btn btn-link text-primary" data-view="profileView">Perfil</button></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-secondary small" id="sessionInfo">Sin sesión</span>
+                    <button class="btn btn-outline-primary btn-sm" id="btnGoAuth">Ingresar</button>
+                    <button class="btn btn-warning btn-sm d-none" id="btnLogout">Cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="landing-hero">
+        <div class="container py-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="hero-pill">Insumos odontológicos para clínicas y consultorios</span>
+                    <h1 class="display-5 fw-bold mt-3 mb-3">Compra rápida, stock real y despacho confiable para odontología</h1>
+                    <p class="lead text-secondary mb-4">Una experiencia de compra enfocada en productos nuevos, categorías destacadas y reposición eficiente para tu equipo odontológico.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary btn-lg" onclick="document.querySelector('#menuViews [data-view=\'catalogView\']').click()">Ver lo nuevo</button>
+                        <button class="btn btn-outline-primary btn-lg" onclick="document.getElementById('btnGoAuth').click()">Ingresar / Registrarme</button>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-highlight card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h5 mb-3">Compra odontológica sin fricción</h2>
+                            <ul class="list-unstyled m-0 d-grid gap-2">
+                                <li>✔ Secciones destacadas para descubrir productos rápido</li>
+                                <li>✔ Carrito ágil con checkout y métodos de pago simulados</li>
+                                <li>✔ Pedidos trazables y control de inventario en tiempo real</li>
+                                <li>✔ Catálogo especializado en salud oral y bioseguridad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-strip border-top border-bottom bg-white">
+        <div class="container py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center small text-muted">
+            <span>Envíos nacionales</span>
+            <span>Asesoría especializada en odontología</span>
+            <span>Inventario actualizado</span>
+            <span>Soporte por WhatsApp</span>
+        </div>
+    </section>
+
+    <main class="container py-4">
+        <div id="alertContainer"></div>
+
+        <section id="dashboardView" class="app-view">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h2 class="h4 m-0">Dashboard Empresarial</h2>
+                <span class="badge text-bg-primary" id="roleBadge">Invitado</span>
+            </div>
+            <div class="row g-3 mb-3" id="dashboardCards"></div>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header fw-semibold">Productos con bajo stock</div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Producto</th><th>Stock</th><th>Mínimo</th></tr></thead>
+                                    <tbody id="lowStockBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header fw-semibold">Productos más vendidos</div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Producto</th><th>Unidades</th></tr></thead>
+                                    <tbody id="topSalesBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogView" class="app-view d-none">
+            <div class="card mb-3 catalog-highlight-card">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h4 m-0">LO NUEVO EN ODONTOLOGÍA 🦷</h2>
+                        <button class="btn btn-outline-primary btn-sm" id="btnSeeAllCatalog">Ver todo</button>
+                    </div>
+                    <div class="row g-3" id="featuredNewGrid"></div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <h3 class="h5 m-0">Categorías destacadas</h3>
+                        <small class="text-muted">Compra por línea de producto</small>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2" id="topCategoryChips"></div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h4">Catálogo de Insumos Odontológicos</h2>
+                    <div class="row g-2 align-items-end mt-1">
+                        <div class="col-md-4">
+                            <label class="form-label">Filtrar por categoría</label>
+                            <select class="form-select" id="catalogCategoryFilter"></select>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Buscar por nombre</label>
+                            <input type="text" class="form-control" id="catalogSearch" placeholder="Ej. Guantes, scanner, compresor...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3" id="catalogGrid"></div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h3 class="h5 m-0">Más vendidos 🛒</h3>
+                        <small class="text-muted">Basado en pedidos registrados</small>
+                    </div>
+                    <div class="row g-3" id="topSellingGrid"></div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h3 class="h5 mb-3">Reseñas de clientes</h3>
+                    <div class="row g-3" id="testimonialsGrid">
+                        <div class="col-md-6 col-xl-4">
+                            <article class="testimonial-item">
+                                <p class="mb-2">“Excelente calidad en materiales de bioseguridad y entrega rápida. Muy recomendados para clínica.”</p>
+                                <small>★★★★★ · Clínica Sonrisa Viva</small>
+                            </article>
+                        </div>
+                        <div class="col-md-6 col-xl-4">
+                            <article class="testimonial-item">
+                                <p class="mb-2">“El proceso de compra es claro y el stock coincide con lo entregado. Volveremos a comprar.”</p>
+                                <small>★★★★★ · Consultorio Dental Norte</small>
+                            </article>
+                        </div>
+                        <div class="col-md-6 col-xl-4">
+                            <article class="testimonial-item">
+                                <p class="mb-2">“Muy buena experiencia para reponer insumos mensuales. Carrito y pedido funcionan perfecto.”</p>
+                                <small>★★★★★ · Odontología Integral SAS</small>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventoryView" class="app-view d-none">
+            <div class="card mb-3">
+                <div class="card-body d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <h2 class="h4 m-0">Gestión de Inventario</h2>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary btn-sm" id="btnNewProduct">Nuevo producto</button>
+                        <button class="btn btn-outline-primary btn-sm" id="btnManageCategories">Categorías</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header fw-semibold">Inventario actual</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Mínimo</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header fw-semibold">Registrar movimiento</div>
+                        <div class="card-body">
+                            <form id="movementForm" novalidate>
+                                <div class="mb-2">
+                                    <label class="form-label">Producto</label>
+                                    <select class="form-select" id="movementProduct" required></select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Tipo</label>
+                                    <select class="form-select" id="movementType" required>
+                                        <option value="entrada">Entrada (compra)</option>
+                                        <option value="salida">Salida (venta/pérdida)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Cantidad</label>
+                                    <input class="form-control" type="number" min="1" id="movementQty" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Motivo</label>
+                                    <input class="form-control" type="text" id="movementReason" maxlength="80" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nota</label>
+                                    <textarea class="form-control" id="movementNote" rows="2" maxlength="180"></textarea>
+                                </div>
+                                <button class="btn btn-success w-100" type="submit">Guardar movimiento</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header fw-semibold">Historial de movimientos</div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Motivo</th><th>Usuario</th></tr>
+                                    </thead>
+                                    <tbody id="movementsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 d-none" id="usersAdminCard">
+                <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
+                    <span>Usuarios registrados</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <small class="text-muted">Gestión solo administrador</small>
+                        <button class="btn btn-primary btn-sm" id="btnNewUserAdmin" type="button">Nuevo usuario</button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Correo</th>
+                                    <th>Teléfono</th>
+                                    <th>Rol</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cartView" class="app-view d-none">
+            <div class="card mb-3">
+                <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h2 class="h4 m-0">Carrito de compras</h2>
+                    <button class="btn btn-outline-danger btn-sm" id="btnClearCart">Vaciar carrito</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+                            </thead>
+                            <tbody id="cartBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <strong>Total: <span id="cartTotal">$0</span></strong>
+                    <button class="btn btn-primary" id="btnCheckout">Procesar compra</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="ordersView" class="app-view d-none">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h2 class="h5 m-0">Gestión de Pedidos</h2>
+                    <span class="small text-muted">Fecha, total, estado y método de pago</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="ordersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profileView" class="app-view d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header fw-semibold">Perfil de usuario</div>
+                        <div class="card-body">
+                            <form id="profileForm" novalidate>
+                                <div class="mb-2"><label class="form-label">Nombre</label><input id="profileName" class="form-control" required></div>
+                                <div class="mb-2"><label class="form-label">Correo</label><input id="profileEmail" class="form-control" type="email" required></div>
+                                <div class="mb-2"><label class="form-label">Teléfono</label><input id="profilePhone" class="form-control" pattern="[0-9+\-\s]{7,20}" required></div>
+                                <div class="mb-2"><label class="form-label">Dirección</label><input id="profileAddress" class="form-control" minlength="5" required></div>
+                                <div class="mb-3"><label class="form-label">Nueva contraseña (opcional)</label><input id="profilePassword" class="form-control" type="password" minlength="8"></div>
+                                <button class="btn btn-primary w-100" type="submit">Actualizar perfil</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="authView" class="app-view d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <ul class="nav nav-tabs card-header-tabs" id="authTabs">
+                                <li class="nav-item"><button class="nav-link active" data-auth-tab="login">Iniciar sesión</button></li>
+                                <li class="nav-item"><button class="nav-link" data-auth-tab="register">Registrarse</button></li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <form id="loginForm" class="auth-form" novalidate>
+                                <div id="loginFormError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                                <div class="mb-2"><label class="form-label">Correo</label><input id="loginEmail" class="form-control" type="email" required></div>
+                                <div class="mb-3"><label class="form-label">Contraseña</label><input id="loginPassword" class="form-control" type="password" required></div>
+                                <button class="btn btn-primary w-100" type="submit" id="btnLogin">Ingresar</button>
+                            </form>
+
+                            <form id="registerForm" class="auth-form d-none" novalidate>
+                                <div class="mb-2"><label class="form-label">Nombre completo</label><input id="registerName" class="form-control" minlength="3" required></div>
+                                <div class="mb-2"><label class="form-label">Correo</label><input id="registerEmail" class="form-control" type="email" required></div>
+                                <div class="mb-2"><label class="form-label">Teléfono</label><input id="registerPhone" class="form-control" pattern="[0-9+\-\s]{7,20}" required></div>
+                                <div class="mb-2"><label class="form-label">Dirección</label><input id="registerAddress" class="form-control" minlength="5" required></div>
+                                <div class="mb-3"><label class="form-label">Contraseña</label><input id="registerPassword" class="form-control" type="password" minlength="8" required></div>
+                                <button class="btn btn-success w-100" type="submit">Crear cuenta cliente</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="bg-white border-top py-3">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h3 class="h6 mb-1">Línea de ventas odontológicas</h3>
+                <p class="mb-0">+57 300 123 4567</p>
+            </div>
+            <a class="btn btn-success" href="https://wa.me/573001234567" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+        </div>
+    </section>
+
+    <a class="floating-whatsapp" href="https://wa.me/573001234567" target="_blank" rel="noopener" aria-label="WhatsApp ventas">💬</a>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="miniCartPanel" aria-labelledby="miniCartPanelLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title" id="miniCartPanelLabel">Carrito <span class="badge bg-secondary" id="miniCartCount">0</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="miniCartItems" class="mini-cart-items flex-grow-1"></div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <strong>Total estimado</strong>
+                    <strong id="miniCartTotal">$0</strong>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" id="btnMiniCartGoCart" type="button">Ver carrito completo</button>
+                    <button class="btn btn-primary" id="btnMiniCartCheckout" type="button">Pagar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Nuevo producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="productForm" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" id="productId">
+                        <div class="mb-2"><label class="form-label">Nombre</label><input id="productName" class="form-control" minlength="3" required></div>
+                        <div class="mb-2"><label class="form-label">Categoría</label><select id="productCategory" class="form-select" required></select></div>
+                        <div class="mb-2"><label class="form-label">Precio</label><input id="productPrice" class="form-control" type="number" min="100" step="100" required></div>
+                        <div class="mb-2"><label class="form-label">Stock inicial</label><input id="productStock" class="form-control" type="number" min="0" required></div>
+                        <div class="mb-2"><label class="form-label">Stock mínimo</label><input id="productMinStock" class="form-control" type="number" min="0" required></div>
+                        <div class="mb-2"><label class="form-label">URL de imagen (opcional)</label><input id="productImage" class="form-control" type="url"></div>
+                        <div class="mb-1"><label class="form-label">Descripción</label><textarea id="productDescription" class="form-control" rows="3" minlength="8" required></textarea></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Categorías</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="categoryForm" class="mb-3" novalidate>
+                        <input type="hidden" id="categoryId">
+                        <div class="mb-2"><input id="categoryName" class="form-control" placeholder="Nombre de categoría" minlength="3" required></div>
+                        <div class="mb-2"><input id="categoryDescription" class="form-control" placeholder="Descripción" minlength="5" required></div>
+                        <button class="btn btn-primary btn-sm w-100" type="submit">Guardar categoría</button>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead><tr><th>Nombre</th><th>Descripción</th><th></th></tr></thead>
+                            <tbody id="categoriesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Proceso de pago</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary payment-btn" data-payment="Wompi">Pagar con Wompi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="userAdminModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userAdminModalTitle">Editar usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="userAdminForm" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" id="userAdminId">
+                        <div class="mb-2"><label class="form-label">Nombre</label><input id="userAdminName" class="form-control" minlength="3" required></div>
+                        <div class="mb-2"><label class="form-label">Correo</label><input id="userAdminEmail" class="form-control" type="email" required></div>
+                        <div class="mb-2"><label class="form-label">Teléfono</label><input id="userAdminPhone" class="form-control" pattern="[0-9+\-\s]{7,20}" required></div>
+                        <div class="mb-2"><label class="form-label">Dirección</label><input id="userAdminAddress" class="form-control" minlength="5" required></div>
+                        <div class="mb-2"><label class="form-label">Rol</label>
+                            <select id="userAdminRole" class="form-select" required>
+                                <option value="client">Cliente</option>
+                                <option value="employee">Empleado</option>
+                                <option value="administrator">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="mb-1"><label class="form-label">Nueva contraseña (opcional)</label><input id="userAdminPassword" class="form-control" type="password" minlength="8"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="authOverlayModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg auth-overlay-dialog">
+            <div class="modal-content">
+                <div class="auth-overlay-layout">
+                    <div class="auth-overlay-image-panel">
+                        <img src="imagenes/scaner.jpg" alt="Tecnología odontológica" class="auth-overlay-image">
+                    </div>
+                    <div class="auth-overlay-form-panel">
+                        <div class="modal-header border-0 pb-1">
+                            <h5 class="modal-title">Iniciar sesión</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body pt-1">
+                            <p class="small text-muted mb-2" id="overlayLoginHint">Ingresa para personalizar tu experiencia de compra.</p>
+                            <div id="overlayLoginError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                            <form id="overlayLoginForm" novalidate>
+                                <div class="mb-2">
+                                    <label class="form-label">Correo</label>
+                                    <input id="overlayLoginEmail" class="form-control" type="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Contraseña</label>
+                                    <input id="overlayLoginPassword" class="form-control" type="password" required>
+                                </div>
+                                <button class="btn btn-primary w-100" type="submit" id="btnOverlayLogin">Entrar</button>
+                                <button class="btn btn-link w-100 mt-1" type="button" id="btnOverlayGoRegister">Crear cuenta</button>
+                                <button class="btn btn-light w-100 mt-2" type="button" id="btnOverlaySkip">Seguir sin iniciar sesión</button>
+                            </form>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="storage.js"></script>
+    <script src="api.js"></script>
+    <script src="simplehash.js"></script>
+    <script src="crypto.js"></script>
+    <script src="audit.js"></script>
+    <script src="reports.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="lowstock.js"></script>
+    <script src="search.js"></script>
+    <script src="validators.js"></script>
+    <script src="pagination.js"></script>
+    <script src="cache.js"></script>
+    <script src="imageopt.js"></script>
+    <script src="i18n.js"></script>
+    <script src="darkmode.js"></script>
+    <script type="text/javascript" src="https://checkout.wompi.co/widget.js"></script>
+    <script src="auth.js"></script>
+    <script src="inventario.js"></script>
+    <script src="carrito.js"></script>
+    <script src="wompi.js"></script>
+    <script src="pedidos.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

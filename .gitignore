@@ -1,0 +1,27 @@
+# ── Sensible / Entorno ─────────────────────────────────────────────────────────
+# Nunca subas archivos con claves reales. Usa .env o variables de entorno.
+.env
+.env.*
+!.env.example
+
+# application.properties contiene defaults de produccion; excluir del repositorio
+# y usar en su lugar variables de entorno definidas en .env.example
+backend/src/main/resources/application.properties
+
+# ── Java / Maven ───────────────────────────────────────────────────────────────
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.mvn/wrapper/maven-wrapper.jar
+
+# ── IDE ────────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/settings.json
+*.DS_Store
+
+# ── Node (si se agregan herramientas de build en el futuro) ────────────────────
+node_modules/
