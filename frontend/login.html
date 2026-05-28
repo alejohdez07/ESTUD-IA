@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruta 96 – Iniciar Sesión</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                        url('imagenes/hero.gif') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            padding: 1rem;
+        }
+
+        .card {
+            background: #000000;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .logo-area img {
+            height: 70px;
+            object-fit: contain;
+        }
+        .logo-area h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FE6361;
+            margin-top: .4rem;
+        }
+        .logo-area p {
+            font-size: .85rem;
+            color: #aaaaaa;
+            margin-top: .2rem;
+        }
+
+        /* Tabs login/registro */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #333333;
+            margin-bottom: 1.8rem;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: .6rem;
+            background: none;
+            border: none;
+            font-size: .95rem;
+            font-weight: 600;
+            color: #777777;
+            cursor: pointer;
+            transition: color .2s;
+        }
+        .tab-btn.active {
+            color: #FE6361;
+            border-bottom: 2px solid #FE6361;
+            margin-bottom: -2px;
+        }
+
+        /* Form */
+        .form-panel { display: none; }
+        .form-panel.active { display: block; }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+        label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 600;
+            color: #cccccc;
+            margin-bottom: .35rem;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: .65rem .9rem;
+            border: 1.5px solid #444444;
+            border-radius: 8px;
+            font-size: .95rem;
+            background: #1a1a1a;
+            color: #ffffff;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+        input:focus {
+            border-color: #FE6361;
+            box-shadow: 0 0 0 3px rgba(254,99,97,.2);
+        }
+        input.error {
+            border-color: #ef4444;
+        }
+        .field-error {
+            font-size: .78rem;
+            color: #ef4444;
+            margin-top: .25rem;
+            display: none;
+        }
+        .field-error.visible { display: block; }
+
+        /* Password toggle */
+        .pass-wrap {
+            position: relative;
+        }
+        .pass-wrap input { padding-right: 2.8rem; }
+        .pass-toggle {
+            position: absolute;
+            right: .75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            padding: 0;
+            line-height: 1;
+        }
+        .pass-toggle:hover { color: #374151; }
+
+        .btn-submit {
+            width: 100%;
+            padding: .75rem;
+            background: linear-gradient(135deg, #FE6361, #ff4444);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: .5rem;
+            transition: background .2s, transform .1s, box-shadow .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+        }
+        .btn-submit:hover { background: linear-gradient(135deg, #ff4444, #e03030); box-shadow: 0 5px 15px rgba(254,99,97,.4); }
+        .btn-submit:active { transform: scale(.98); }
+        .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            display: none;
+        }
+        .btn-submit.loading .spinner { display: block; }
+        .btn-submit.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Alert banner */
+        .alert {
+            padding: .75rem 1rem;
+            border-radius: 8px;
+            font-size: .88rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .alert.error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
+        .alert.success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; display: block; }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: .85rem;
+            color: #888888;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #FE6361; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 480px) {
+            body { align-items: flex-start; padding-top: 1.5rem; }
+            .login-wrapper { padding: .75rem; }
+            .card { padding: 1.8rem 1.2rem; border-radius: 12px; }
+            .logo-area img { height: 54px; }
+            .logo-area h1 { font-size: 1.3rem; }
+        }
+        @media (max-width: 360px) {
+            .card { padding: 1.4rem 1rem; }
+            .tab-btn { font-size: .88rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="card">
+
+        <div class="logo-area">
+            <img src="imagenes/logo.png" alt="Ruta 96" onerror="this.style.display='none'">
+            <h1>Ruta 96</h1>
+            <p>Dotaciones Empresariales</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tabLogin"  onclick="switchTab('login')">Iniciar Sesión</button>
+            <button class="tab-btn"        id="tabReg"    onclick="switchTab('registro')">Registrarse</button>
+        </div>
+
+        <!-- ===== PANEL LOGIN ===== -->
+        <div class="form-panel active" id="panelLogin">
+            <div class="alert" id="loginAlert"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginUsuario">Usuario</label>
+                    <input type="text" id="loginUsuario" name="usuario"
+                           placeholder="Tu nombre de usuario" autocomplete="username" />
+                    <span class="field-error" id="errLoginUsuario">Ingresa tu usuario</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginContrasena">Contraseña</label>
+                    <div class="pass-wrap">
+                        <input type="password" id="loginContrasena" name="contrasena"
+                               placeholder="Tu contraseña" autocomplete="current-password" />
+                        <button type="button" class="pass-toggle" onclick="togglePass('loginContrasena', this)" title="Mostrar/Ocultar">
+                            <svg id="eyeLogin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <span class="field-error" id="errLoginContrasena">Ingresa tu contraseña</span>
+                </div>
+
+                <button type="submit" class="btn-submit" id="loginBtn">
+                    <div class="spinner"></div>
+                    <span class="btn-text">Iniciar Sesión</span>
+                </button>
+            </form>
+        </div><!-- /panelLogin -->
+
+        <!-- ===== PANEL REGISTRO ===== -->
+        <div class="form-panel" id="panelRegistro">
+            <div class="alert" id="regAlert"></div>
+
+            <form id="regForm" novalidate>
+                <div class="form-group">
+                    <label for="regNombre">Nombre completo</label>
+                    <input type="text" id="regNombre" name="nombre_completo" placeholder="Tu nombre" />
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsuario">Usuario <span style="color:#ef4444">*</span></label>
+                    <input type="text" id="regUsuario" name="usuario" placeholder="Elige un nombre de usuario" autocomplete="username" />
+                    <span class="field-error" id="errRegUsuario">Mínimo 3 caracteres</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="regCorreo">Correo electrónico</label>
+                    <input type="email" id="regCorreo" name="correo" placeholder="correo@ejemplo.com" autocomplete="email" />
+                    <span class="field-error" id="errRegCorreo">Correo no válido</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="regContrasena">Contraseña <span style="color:#ef4444">*</span></label>
+                    <div class="pass-wrap">
+                        <input type="password" id="regContrasena" name="contrasena" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+                        <button type="button" class="pass-toggle" onclick="togglePass('regContrasena', this)" title="Mostrar/Ocultar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <span class="field-error" id="errRegContrasena">Mínimo 6 caracteres</span>
+                </div>
+
+                <button type="submit" class="btn-submit" id="regBtn">
+                    <div class="spinner"></div>
+                    <span class="btn-text">Crear Cuenta</span>
+                </button>
+            </form>
+        </div><!-- /panelRegistro -->
+
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+    </div>
+</div>
+
+<script>
+/* ============================================================
+ * UTILIDADES
+ * ============================================================ */
+function showAlert(id, msg, type) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'alert ' + type;
+}
+function hideAlert(id) {
+    const el = document.getElementById(id);
+    el.className = 'alert';
+}
+function setLoading(btn, loading) {
+    btn.disabled = loading;
+    btn.classList.toggle('loading', loading);
+}
+function fieldError(inputId, errId, show) {
+    document.getElementById(inputId).classList.toggle('error', show);
+    document.getElementById(errId).classList.toggle('visible', show);
+}
+function togglePass(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    btn.querySelector('svg').style.opacity = isText ? '1' : '0.5';
+}
+
+/* ============================================================
+ * TABS
+ * ============================================================ */
+function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('panelLogin').classList.toggle('active', isLogin);
+    document.getElementById('panelRegistro').classList.toggle('active', !isLogin);
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabReg').classList.toggle('active', !isLogin);
+    hideAlert('loginAlert');
+    hideAlert('regAlert');
+}
+
+/* ============================================================
+ * VALIDACIÓN LOGIN
+ * ============================================================ */
+function validateLogin() {
+    let ok = true;
+    const u = document.getElementById('loginUsuario').value.trim();
+    const p = document.getElementById('loginContrasena').value;
+
+    fieldError('loginUsuario', 'errLoginUsuario', u === '');
+    fieldError('loginContrasena', 'errLoginContrasena', p === '');
+
+    if (u === '' || p === '') ok = false;
+    return ok;
+}
+
+/* ============================================================
+ * SUBMIT LOGIN
+ * ============================================================ */
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    hideAlert('loginAlert');
+
+    if (!validateLogin()) return;
+
+    const btn = document.getElementById('loginBtn');
+    setLoading(btn, true);
+
+    const usuario    = document.getElementById('loginUsuario').value.trim();
+    const contrasena = document.getElementById('loginContrasena').value;
+
+    try {
+        const res = await fetch('http://localhost:8080/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario, contrasena })
+        });
+
+        const json = await res.json();
+
+        if (res.ok && json.token) {
+            localStorage.setItem('r96_jwt', json.token);
+            localStorage.setItem('r96_user_current', JSON.stringify({ id: json.usuarioId, user: json.usuario, rol: json.rol }));
+            showAlert('loginAlert', '¡Bienvenido, ' + json.usuario + '!', 'success');
+
+            setTimeout(() => {
+                const dest = json.rol === 'admin' ? 'admin.html' : 'index.html';
+                window.location.href = dest;
+            }, 800);
+        } else {
+            showAlert('loginAlert', json.error || 'Usuario o contraseña incorrectos', 'error');
+        }
+    } catch (err) {
+        showAlert('loginAlert', 'Error de conexión. Verifica que el servidor esté activo.', 'error');
+    } finally {
+        setLoading(btn, false);
+    }
+});
+
+/* ============================================================
+ * VALIDACIÓN REGISTRO
+ * ============================================================ */
+function validateRegistro() {
+    let ok = true;
+    const u = document.getElementById('regUsuario').value.trim();
+    const p = document.getElementById('regContrasena').value;
+    const c = document.getElementById('regCorreo').value.trim();
+
+    const emailOk = c === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+
+    fieldError('regUsuario', 'errRegUsuario', u.length < 3);
+    fieldError('regContrasena', 'errRegContrasena', p.length < 6);
+    fieldError('regCorreo', 'errRegCorreo', !emailOk);
+
+    if (u.length < 3 || p.length < 6 || !emailOk) ok = false;
+    return ok;
+}
+
+/* ============================================================
+ * SUBMIT REGISTRO
+ * ============================================================ */
+document.getElementById('regForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    hideAlert('regAlert');
+
+    if (!validateRegistro()) return;
+
+    const btn = document.getElementById('regBtn');
+    setLoading(btn, true);
+
+    const body = {
+        usuario:        document.getElementById('regUsuario').value.trim(),
+        contrasena:     document.getElementById('regContrasena').value,
+        correo:         document.getElementById('regCorreo').value.trim(),
+        nombreCompleto: document.getElementById('regNombre').value.trim(),
+    };
+
+    try {
+        const res = await fetch('http://localhost:8080/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+
+        const json = await res.json();
+
+        if (res.ok) {
+            showAlert('regAlert', 'Cuenta creada. Iniciando sesión...', 'success');
+            // Auto-login tras registro
+            setTimeout(async () => {
+                const loginRes = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usuario: body.usuario, contrasena: body.contrasena })
+                });
+                const loginJson = await loginRes.json();
+                if (loginRes.ok && loginJson.token) {
+                    localStorage.setItem('r96_jwt', loginJson.token);
+                    localStorage.setItem('r96_user_current', JSON.stringify({ id: loginJson.usuarioId, user: loginJson.usuario, rol: loginJson.rol }));
+                    window.location.href = 'index.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            }, 1000);
+        } else {
+            showAlert('regAlert', json.error || 'Error al registrar', 'error');
+        }
+    } catch (err) {
+        showAlert('regAlert', 'Error de conexión. Verifica que el servidor esté activo.', 'error');
+    } finally {
+        setLoading(btn, false);
+    }
+});
+
+/* ============================================================
+ * Si ya hay sesión activa, redirigir
+ * ============================================================ */
+(async () => {
+    const token = localStorage.getItem('r96_jwt');
+    const user = JSON.parse(localStorage.getItem('r96_user_current') || 'null');
+    if (!token || !user) return;
+    // Verificar que el JWT siga activo
+    try {
+        const res = await fetch('http://localhost:8080/api/auth/verify', {
+            headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (res.ok) {
+            window.location.href = user.rol === 'admin' ? 'admin.html' : 'index.html';
+        } else {
+            localStorage.removeItem('r96_jwt');
+            localStorage.removeItem('r96_user_current');
+        }
+    } catch (_) { /* servidor no disponible */ }
+})();
+</script>
+
+</body>
+</html>
